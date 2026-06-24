@@ -1,0 +1,113 @@
+# ============================================================
+#  ASGT — monorepo .gitignore
+#  Couvre : OS, IDE, secrets, mobile/ (Expo/React Native),
+#  backend/ (Java / Maven / Spring Boot)
+# ============================================================
+
+# ----- Système d'exploitation -----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ----- Éditeurs / IDE -----
+# VS Code (on garde les réglages partagés du projet si besoin, on ignore le reste)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+# IntelliJ IDEA / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+# NetBeans
+nbproject/
+# Divers
+*.swp
+*.swo
+*~
+
+# ----- Secrets / variables d'environnement -----
+.env
+.env.*
+!.env.example
+*.local
+
+# ============================================================
+#  mobile/  —  Node / Expo / React Native
+# ============================================================
+
+# Dépendances
+node_modules/
+.npm/
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/versions
+
+# Expo
+.expo/
+.expo-shared/
+dist/
+web-build/
+expo-env.d.ts
+
+# Builds natifs (générés ; on les régénère via prebuild / EAS)
+# Décommenter si on passe en "bare workflow" et qu'on ne versionne pas natif :
+# /mobile/ios/
+# /mobile/android/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro / caches JS
+.metro-health-check*
+.cache/
+*.tsbuildinfo
+
+# Logs JS
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+pnpm-debug.*
+
+# ============================================================
+#  backend/  —  Java / Maven / Spring Boot
+# ============================================================
+
+# Artefacts de build Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Fichiers compilés Java
+*.class
+
+# Spring Boot
+*.log
+spring.log
+
+# Bases / dumps locaux éventuels
+*.db
+*.sqlite
+
+# ----- Logs & divers -----
+logs/
+*.log
+tmp/
+temp/
